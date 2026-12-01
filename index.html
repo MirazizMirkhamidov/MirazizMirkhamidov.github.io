@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miraziz Mirkhamidov | Computer Engineering Student</title>
+<meta name="description" content="Computer Engineering student at SFU. C, C++, embedded Linux, circuits, and web projects built with real data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #edeef0;
+    --ink: #111318;
+    --muted: #3d4350;
+    --card: #f7f8f9;
+    --line: #d5d8de;
+    --accent: #3452c9;
+    --accent-soft: #e4e9fb;
+    --radius: 10px;
+    --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1100px, 100% - 48px); margin-inline: auto; }
+  section { padding: 88px 0 24px; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 700; text-align: center; }
+  .lede { max-width: 62ch; margin: 14px auto 44px; text-align: center; color: var(--muted); }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px;
+    border: 2px solid var(--accent); border-radius: 8px;
+    color: var(--accent); background: transparent;
+    font: inherit; font-weight: 500; text-decoration: none;
+    transition: background-color .15s, color .15s;
+  }
+  .btn:hover { background: var(--accent); color: #fff; }
+  .btn.solid { background: var(--accent); color: #fff; }
+  .btn.solid:hover { background: #2a43a8; border-color: #2a43a8; }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+  /* hero */
+  .hero { padding-top: 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; }
+  .hero p { margin: 18px 0 28px; font-size: 1.1rem; max-width: 56ch; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .portrait {
+    width: 340px; height: 340px; border-radius: 50%; overflow: hidden;
+    background: var(--accent-soft); display: grid; place-items: center;
+    font-size: 5rem; font-weight: 700; color: var(--accent);
+    justify-self: center;
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* project cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .shot {
+    aspect-ratio: 16 / 10; background: var(--accent-soft); border-bottom: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--accent); font-weight: 600; overflow: hidden;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .shot.diagram { background: #fff; }
+  .shot.diagram img { object-fit: contain; object-position: center; padding: 14px; }
+  .icon-row-label { text-align: center; font-weight: 600; margin: 0 0 14px; }
+  .icon-row-label:not(:first-of-type) { margin-top: 30px; }
+  .card-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card h3 { font-size: 1.35rem; font-weight: 600; }
+  .card p { margin: 0; color: var(--muted); }
+  .card ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .card li + li { margin-top: 6px; }
+  .meta { font-size: .9rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0 !important; margin: 0; }
+  .tags li { margin: 0 !important; padding: 2px 11px; border-radius: 999px; background: var(--accent-soft); color: #22379a; font-size: .85rem; font-weight: 500; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+  .sub { font-size: 1.25rem; font-weight: 600; text-align: center; margin: 56px 0 8px; }
+
+  /* skills */
+  .icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .icon-card {
+    display: flex; align-items: center; gap: 12px; min-width: 190px; justify-content: center;
+    padding: 18px 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    font-weight: 500; font-size: 1.05rem;
+  }
+  .icon-card svg { width: 38px; height: 38px; }
+  .chip-group { max-width: 880px; margin: 40px auto 0; display: grid; gap: 22px; }
+  .chip-group h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .chips li { padding: 4px 13px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; font-size: .92rem; }
+
+  /* contact */
+  .contact { text-align: center; padding-bottom: 72px; }
+  .contact .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .portrait { width: 240px; height: 240px; order: -1; justify-self: start; font-size: 3.6rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+    section { padding-top: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <!-- EDIT: put your own name and your own words here -->
+        <h1>Hi, I'm Miraziz</h1>
+        <p>I'm a Computer Engineering student at Simon Fraser University. My strongest languages are C and C++: I've written a cycle-accurate RISC-V CPU simulator in C, and I work on embedded Linux with Bash. I also build web apps in HTML, CSS and JavaScript that run on real public data. I'm looking for a software co-op.</p>
+        <div class="actions">
+          <a class="btn" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></svg>Projects</a>
+          <a class="btn" href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>Skills</a>
+          <a class="btn" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>Contact</a>
+        </div>
+      </div>
+      <div class="portrait" id="portrait">
+        <!-- EDIT: add your photo to this folder and name it photo.jpg -->
+        <img src="photo.jpg" alt="Portrait of Miraziz" width="340" height="340">
+      </div>
+    </div>
+  </section>
+
+  <!-- WEB PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Web projects</h2>
+      <p class="lede">Two apps that use real public data and run in the browser. Both are live, and the code is on GitHub.</p>
+      <div class="grid-2">
+
+        <article class="card">
+          <div class="shot"><img src="overhead_screenshot.png" alt="Overhead: a 3D globe with satellites and a panel of orbit details" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Overhead</h3>
+            <p>A real-time 3D satellite tracker. It draws real satellites on a globe from public orbit data, works out their positions in the browser, and lists the next passes over your location.</p>
+            <ul class="tags" aria-label="Built with">
+              <li>JavaScript</li><li>CesiumJS</li><li>satellite.js</li><li>HTML and CSS</li>
+            </ul>
+            <div class="links">
+              <a class="btn solid" href="https://mirazizmirkhamidov.github.io/overhead/">Live demo</a>
+              <a class="btn" href="https://github.com/MirazizMirkhamidov/overhead">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot"><img src="ratepulse_image.png" alt="RatePulse: a currency converter with a rate chart and a bank markup slider" loading="lazy"></div>
+          <div class="card-body">
+            <h3>RatePulse</h3>
+            <p>A currency converter that shows what your bank's markup costs you. It uses the European Central Bank's daily rates, charts any pair for up to a year, and never shows placeholder numbers.</p>
+            <ul class="tags" aria-label="Built with">
+              <li>JavaScript</li><li>Tailwind CSS</li><li>REST APIs</li><li>HTML</li>
+            </ul>
+            <div class="links">
+              <a class="btn solid" href="https://mirazizmirkhamidov.github.io/ratepulse/">Live demo</a>
+              <a class="btn" href="https://github.com/MirazizMirkhamidov/ratepulse">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bureau: remove this comment wrapper once the repo and live demo exist, and add its screenshot as bureau.png
+        <article class="card">
+          <div class="shot"><img src="bureau.png" alt="Bureau: a currency board with a rate chart and a sources table" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Bureau</h3>
+            <p>A currency board that shows each rate with the bank that published it.</p>
+            <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>REST APIs</li><li>HTML and CSS</li></ul>
+            <div class="links">
+              <a class="btn solid" href="https://mirazizmirkhamidov.github.io/bureau/">Live demo</a>
+              <a class="btn" href="https://github.com/MirazizMirkhamidov/bureau">GitHub</a>
+            </div>
+          </div>
+        </article>
+        -->
+      </div>
+
+      <h3 class="sub">Systems and hardware work</h3>
+      <p class="lede" style="margin-bottom:28px">Course projects from my degree. The code isn't public, so there are no repo links.</p>
+      <div class="grid-2">
+        <article class="card">
+          <div class="shot diagram"><img src="riscv_pipeline.png" alt="Datapath of the pipelined RISC-V CPU: fetch, decode, execute, memory and writeback stages with a forwarding unit" loading="lazy"></div>
+          <div class="card-body">
+            <h3>RISC-V CPU and cache simulator</h3>
+            <div class="meta">C | SFU ENSC 254</div>
+            <ul>
+              <li>Built a cycle-accurate simulator of a pipelined RISC-V CPU, modelling fetch, decode, execute, memory and writeback.</li>
+              <li>Checked it against reference cycle counts, register traces, and cache hit, miss and eviction statistics, and debugged stall bubbles and forwarding at the cycle level.</li>
+            </ul>
+            <ul class="tags" aria-label="Built with"><li>C</li><li>RISC-V</li><li>Computer architecture</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="shot diagram"><img src="butterworth_filter.png" alt="Schematic of the 4th-order Butterworth filter: two cascaded Sallen-Key op-amp stages" loading="lazy"></div>
+          <div class="card-body">
+            <h3>4th-order Butterworth anti-aliasing filter</h3>
+            <div class="meta">MATLAB, LTSpice, breadboard | SFU ENSC 320</div>
+            <ul>
+              <li>Derived a 4th-order Butterworth low-pass filter in MATLAB for a set spec: 2 dB ripple or less to 5 kHz and 40 dB or more of attenuation at 22 kHz.</li>
+              <li>Built it as two Sallen-Key op-amp stages, simulated it in LTSpice, then measured it on a breadboard from DC to 15 MHz. Results matched the simulation within component tolerance.</li>
+            </ul>
+            <ul class="tags" aria-label="Built with"><li>MATLAB</li><li>LTSpice</li><li>Analog design</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="lede">The languages I build with, then the tools and hardware I know from my degree.</p>
+      <p class="icon-row-label">Systems and embedded</p>
+      <div class="icons">
+        <div class="icon-card"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#a9bacd" d="M125 50c-4-32-24-50-62-50C29 0 3 24 3 64c0 39 24 64 64 64 32 0 55-19 58-50H87c-2 11-8 20-20 20-21 0-24-16-24-33 0-23 8-35 22-35 13 0 20 7 22 20z" /></svg>C</div>
+        <div class="icon-card"><svg aria-hidden="true" focusable="false" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#00599c" d="M118.766 95.82c.89-1.543 1.441-3.28 1.441-4.843V36.78c0-1.558-.55-3.297-1.441-4.84l-55.32 31.94Zm0 0"/>
+  <path fill="#004482" d="m68.36 126.586 46.933-27.094c1.352-.781 2.582-2.129 3.473-3.672l-55.32-31.94L8.12 95.82c.89 1.543 2.121 2.89 3.473 3.672l46.933 27.094c2.703 1.562 7.13 1.562 9.832 0Zm0 0"/>
+  <path fill="#659ad2" d="M118.766 31.941c-.891-1.546-2.121-2.894-3.473-3.671L68.359 1.172c-2.703-1.563-7.129-1.563-9.832 0L11.594 28.27C8.89 29.828 6.68 33.66 6.68 36.78v54.196c0 1.562.55 3.3 1.441 4.843L63.445 63.88Zm0 0"/>
+  <path fill="#fff" d="M63.445 26.035c-20.867 0-37.843 16.977-37.843 37.844s16.976 37.844 37.843 37.844c13.465 0 26.024-7.247 32.77-18.91L79.84 73.335c-3.38 5.84-9.66 9.465-16.395 9.465-10.433 0-18.922-8.488-18.922-18.922 0-10.434 8.49-18.922 18.922-18.922 6.73 0 13.017 3.629 16.39 9.465l16.38-9.477c-6.75-11.664-19.305-18.91-32.77-18.91zM92.88 57.57v4.207h-4.207v4.203h4.207v4.207h4.203V65.98h4.203v-4.203h-4.203V57.57H92.88zm15.766 0v4.207h-4.204v4.203h4.204v4.207h4.207V65.98h4.203v-4.203h-4.203V57.57h-4.207z"/>
+</svg>C++</div>
+        <div class="icon-card"><svg fill="#333" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill-rule="evenodd" clip-rule="evenodd" d="M113.823 104.595c-1.795-1.478-3.629-2.921-5.308-4.525-1.87-1.785-3.045-3.944-2.789-6.678.147-1.573-.216-2.926-2.113-3.452.446-1.154.864-1.928 1.033-2.753.188-.92.178-1.887.204-2.834.264-9.96-3.334-18.691-8.663-26.835-2.454-3.748-5.017-7.429-7.633-11.066-4.092-5.688-5.559-12.078-5.633-18.981a47.564 47.564 0 00-1.081-9.475C80.527 11.956 77.291 7.233 71.422 4.7c-4.497-1.942-9.152-2.327-13.901-1.084-6.901 1.805-11.074 6.934-10.996 14.088.074 6.885.417 13.779.922 20.648.288 3.893-.312 7.252-2.895 10.34-2.484 2.969-4.706 6.172-6.858 9.397-1.229 1.844-2.317 3.853-3.077 5.931-2.07 5.663-3.973 11.373-7.276 16.5-1.224 1.9-1.363 4.026-.494 6.199.225.563.363 1.429.089 1.882-2.354 3.907-5.011 7.345-10.066 8.095-3.976.591-4.172 1.314-4.051 5.413.1 3.337.061 6.705-.28 10.021-.363 3.555.008 4.521 3.442 5.373 7.924 1.968 15.913 3.647 23.492 6.854 3.227 1.365 6.465.891 9.064-1.763 2.713-2.771 6.141-3.855 9.844-3.859 6.285-.005 12.572.298 18.86.369 1.702.02 2.679.653 3.364 2.199.84 1.893 2.26 3.284 4.445 3.526 4.193.462 8.013-.16 11.19-3.359 3.918-3.948 8.436-7.066 13.615-9.227 1.482-.619 2.878-1.592 4.103-2.648 2.231-1.922 2.113-3.146-.135-5zM62.426 24.12c.758-2.601 2.537-4.289 5.243-4.801 2.276-.43 4.203.688 5.639 3.246 1.546 2.758 2.054 5.64.734 8.658-1.083 2.474-1.591 2.707-4.123 1.868-.474-.157-.937-.343-1.777-.652.708-.594 1.154-1.035 1.664-1.382 1.134-.772 1.452-1.858 1.346-3.148-.139-1.694-1.471-3.194-2.837-3.175-1.225.017-2.262 1.167-2.4 2.915-.086 1.089.095 2.199.173 3.589-3.446-1.023-4.711-3.525-3.662-7.118zm-12.75-2.251c1.274-1.928 3.197-2.314 5.101-1.024 2.029 1.376 3.547 5.256 2.763 7.576-.285.844-1.127 1.5-1.716 2.241l-.604-.374c-.23-1.253-.276-2.585-.757-3.733-.304-.728-1.257-1.184-1.919-1.762-.622.739-1.693 1.443-1.757 2.228-.088 1.084.477 2.28.969 3.331.311.661 1.001 1.145 1.713 1.916l-1.922 1.51c-3.018-2.7-3.915-8.82-1.871-11.909zM87.34 86.075c-.203 2.604-.5 2.713-3.118 3.098-1.859.272-2.359.756-2.453 2.964a101.744 101.744 0 00-.012 7.753c.061 1.77-.537 3.158-1.755 4.393-6.764 6.856-14.845 10.105-24.512 8.926-4.17-.509-6.896-3.047-9.097-6.639.98-.363 1.705-.607 2.412-.894 3.122-1.27 3.706-3.955 1.213-6.277-1.884-1.757-3.986-3.283-6.007-4.892-1.954-1.555-3.934-3.078-5.891-4.629-1.668-1.323-2.305-3.028-2.345-5.188-.094-5.182.972-10.03 3.138-14.747 1.932-4.209 3.429-8.617 5.239-12.885.935-2.202 1.906-4.455 3.278-6.388 1.319-1.854 2.134-3.669 1.988-5.94-.084-1.276-.016-2.562-.016-3.843l.707-.352c1.141.985 2.302 1.949 3.423 2.959 4.045 3.646 7.892 3.813 12.319.67 1.888-1.341 3.93-2.47 5.927-3.652.497-.294 1.092-.423 1.934-.738 2.151 5.066 4.262 10.033 6.375 15 1.072 2.524 1.932 5.167 3.264 7.547 2.671 4.775 4.092 9.813 4.07 15.272-.012 2.83.137 5.67-.081 8.482z"/></svg>Embedded Linux</div>
+        <div class="icon-card"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#293138" d="M112.205 26.129 71.8 2.142A15.326 15.326 0 0 0 64.005 0c-2.688 0-5.386.717-7.796 2.152L15.795 26.14C10.976 28.999 8 34.289 8 40.018v47.975c0 5.729 2.967 11.019 7.796 13.878L56.2 125.858A15.193 15.193 0 0 0 63.995 128a15.32 15.32 0 0 0 7.796-2.142l40.414-23.987c4.819-2.86 7.796-8.16 7.796-13.878V40.007c0-5.718-2.967-11.019-7.796-13.878zm-31.29 74.907.063 3.448c0 .418-.267.889-.588 1.06l-2.046 1.178c-.321.16-.6-.032-.6-.45l-.032-3.394c-1.745.728-3.523.9-4.647.45-.214-.086-.31-.397-.225-.76l.739-3.117c.064-.246.193-.493.364-.643a.726.726 0 0 1 .193-.139c.117-.064.235-.075.332-.032 1.22.407 2.773.214 4.272-.535 1.907-.964 3.18-2.913 3.16-4.84-.022-1.757-.964-2.474-3.267-2.496-2.934.01-5.675-.567-5.718-4.894-.032-3.555 1.81-7.26 4.744-9.595l-.032-3.48c0-.428.257-.9.589-1.07l1.98-1.264c.322-.161.6.042.6.46l.033 3.48c1.456-.578 2.72-.738 3.865-.47.247.063.364.406.257.802l-.77 3.084a1.372 1.372 0 0 1-.354.622.825.825 0 0 1-.203.15c-.108.053-.204.064-.3.053-.525-.118-1.767-.385-3.727.6-2.056 1.038-2.773 2.827-2.763 4.155.022 1.585.825 2.066 3.63 2.11 3.738.063 5.344 1.691 5.387 5.45.053 3.684-1.917 7.657-4.937 10.077zm28.206-64.787L70.89 59.86c-4.765 2.784-8.278 5.911-8.288 11.662v47.107c0 3.437 1.392 5.665 3.523 6.318a12.81 12.81 0 0 1-2.12.204c-2.239 0-4.445-.61-6.383-1.757L17.219 99.408c-3.951-2.345-6.403-6.725-6.403-11.426V40.007c0-4.7 2.452-9.08 6.403-11.426L57.634 4.594a12.555 12.555 0 0 1 6.382-1.756c2.238 0 4.444.61 6.382 1.756l40.415 23.987c3.33 1.981 5.579 5.397 6.21 9.242-1.36-2.86-4.38-3.63-7.902-1.574z"/><path fill="#4fa847" d="m101.614 92.619-10.066 6.018c-.268.16-.46.332-.46.653v2.635c0 .32.214.46.481.3l10.216-6.212c.268-.16.31-.45.31-.77v-2.324c0-.322-.213-.45-.481-.3z"/></svg>Bash</div>
+      </div>
+      <p class="icon-row-label">Web development</p>
+      <div class="icons">
+        <div class="icon-card"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg>HTML</div>
+        <div class="icon-card"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></svg>CSS</div>
+        <div class="icon-card"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></svg>JavaScript</div>
+      </div>
+      <div class="chip-group">
+        <div>
+          <h3>Software</h3>
+          <ul class="chips"><li>RISC-V Assembly</li><li>MATLAB</li><li>Git and GitHub</li><li>REST APIs</li><li>SQL</li><li>Power BI</li></ul>
+        </div>
+        <div>
+          <h3>Hardware and design</h3>
+          <ul class="chips"><li>FPGA development (VHDL)</li><li>Digital logic design</li><li>Circuit schematics (LTSpice, Altium)</li><li>PCB design (Altium)</li><li>Analog filter design</li><li>Oscilloscope simulation</li><li>Soldering and prototyping</li><li>AutoCAD</li><li>SolidWorks</li></ul>
+        </div>
+        <div>
+          <h3>Protocols</h3>
+          <ul class="chips"><li>SPI</li><li>I2C</li><li>UDP</li><li>TCP</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lede">I'm looking for a software co-op. The fastest way to reach me is email.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:miraziz.mirkhamidov@outlook.com">miraziz.mirkhamidov@outlook.com</a>
+        <!-- EDIT: replace YOUR-LINKEDIN with your LinkedIn address. Until you do, this button stays hidden. -->
+        <a class="btn" id="linkedin" href="https://www.linkedin.com/in/YOUR-LINKEDIN/">LinkedIn</a>
+        <a class="btn" href="https://github.com/MirazizMirkhamidov">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Miraziz Mirkhamidov</div></footer>
+
+<script>
+  // If a picture file is missing, show a clean fallback instead of a broken-image icon.
+  function onMissing(img, fn) {
+    if (img.complete && img.naturalWidth === 0) fn();
+    else img.addEventListener("error", fn);
+  }
+  document.querySelectorAll(".shot img").forEach(function (img) {
+    onMissing(img, function () {
+      var shot = img.parentNode;
+      var title = shot.parentNode.querySelector("h3");
+      img.remove();
+      shot.textContent = title ? title.textContent : "";
+    });
+  });
+  var portrait = document.querySelector("#portrait img");
+  onMissing(portrait, function () {
+    portrait.remove();
+    document.getElementById("portrait").textContent = "M";
+  });
+  // Hide the LinkedIn button until a real address is filled in.
+  var li = document.getElementById("linkedin");
+  if (li.getAttribute("href").indexOf("YOUR-LINKEDIN") !== -1) li.style.display = "none";
+</script>
+</body>
+</html>
